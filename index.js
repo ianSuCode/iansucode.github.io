@@ -18,6 +18,8 @@ const skills = [
   { name: 'MongoDB', value: 60 },
   { name: 'TDD', value: 80 },
   { name: 'Docker', value: 50 },
+  { name: 'ROS2', value: 40 },
+  { name: 'Ubuntu/Linux', value: 50 },
   { name: 'AI-assisted development (Claude Code)', value: 85 },
 ];
 
@@ -25,6 +27,9 @@ const experiences = [
   { company: '盟立集團 Mirle', 
     period: '2017 ~ Present',
     contents: [
+      'Since 2025, after a reorganization: robotics-related software, integrating ROS2 with the web (no direct machine control)',
+      { name: 'ROS2 service that subscribes to specified topics and uploads the topic data to the web when called', skills: 'ROS2/Ubuntu'},
+      'Picked up an unfamiliar Ubuntu/ROS2 environment and finished system setup and design quickly with AI assistance',
       { name: 'IMM: JSON-driven form & UI generator', skills: 'Vue/JSON config/MongoDB', anchor: 'imm'},
       { name: 'Big data visualization', skills: 'Next.js 15/Chart.js/MongoDB'},
       { name: 'EDM(Equipment data monitor) web - Frontend', skills: 'Vue3/Chart.js', anchor: 'edm'},

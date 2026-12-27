@@ -94,7 +94,7 @@ const PERKS=['巴菲泰・消息面大師：提前看到下一波往哪走、還
 const LINES={
   start:[[0,'看漲說漲，看跌說跌'],[1,'開獎'],[2,'go go go']],
   up:[[0,'衝'],[0,'半小時拉上來'],[1,'買起來'],[1,'衝啊'],[1,'該上車了吧'],[2,'衝衝衝衝衝衝衝衝'],[2,'上車機會來了'],[2,'要連續噴好幾根紅K了']],
-  down:[[0,'空軍日'],[0,'大盤今天開高一路殺'],[0,'現在在殺DDR'],[1,'只有空軍一直來'],[1,'好崩'],[2,'崩笑'],[2,'又崩又漲 好迷茫'],[2,'大盤好像在下殺了']],
+  down:[[0,'空軍日'],[0,'大盤今天開高一路殺'],[1,'只有空軍一直來'],[1,'好崩'],[2,'崩笑'],[2,'又崩又漲 好迷茫'],[2,'大盤好像在下殺了']],
   flat:[[0,'看戲吧'],[0,'光上下洗'],[1,'今天也太洗了吧'],[2,'不是說好的會震盪往上']],
   wrong:[[0,'被套牢'],[0,'無解'],[1,'我是韭菜'],[2,'總是被痛扁'],[2,'快停損了']],
   hit:[[0,'哭哭 被監控了'],[1,'超痛'],[1,'好慘'],[2,'很痛捏'],[2,'好痛']],
@@ -107,11 +107,11 @@ const LINES={
 };
 /* 關卡：bias(進度) 越大越容易是紅K */
 const STAGES=[
-  {n:'力積電',q:'ian：我陪他最久 一直不讓我解套',bias:()=>.5,flat:.3,end:1},
-  {n:'第一銅',q:'青逢：最近都開盤漲尾盤跌',bias:p=>p<.5?.72:.3,flat:.15,end:-1,cu:1},
-  {n:'台GG',q:'阿泰：一直抱著就對了',bias:()=>.62,flat:.15,end:1},
-  {n:'大盤',q:'青逢：只有空軍一直來',bias:()=>.4,flat:.2,end:1,air:1}];
-const RANKS=[[600,'檔檔爆賺','ian：阿泰封神'],[250,'巴菲泰等級','ian：阿泰是股神 要聽'],[80,'吃到一隻漲停','青逢：真爽'],[15,'小賺出場','阿泰：又小賺 OR 套牢'],[-12,'白忙一天的第一銅','ian：續抱'],[-50,'順勢而為假突破','沒錯，就是群組以前的名字'],[-1e9,'天生韭菜命','青逢：剩我這韭菜']];
+  {n:'震盪盤',q:'ian：又崩又漲 好迷茫',bias:()=>.5,flat:.3,end:1},
+  {n:'開高走低',q:'阿泰：大盤今天開高一路殺',bias:p=>p<.5?.72:.3,flat:.15,end:-1},
+  {n:'多頭行情',q:'ian：多頭時代 很好操作',bias:()=>.62,flat:.15,end:1},
+  {n:'空軍日',q:'青逢：只有空軍一直來',bias:()=>.4,flat:.2,end:1,air:1}];
+const RANKS=[[600,'檔檔爆賺','ian：阿泰封神'],[250,'巴菲泰等級','ian：阿泰是股神 要聽'],[80,'吃到一隻漲停','青逢：真爽'],[15,'小賺出場','阿泰：又小賺 OR 套牢'],[-12,'白忙一天','ian：續抱'],[-50,'順勢而為假突破','沒錯，就是群組以前的名字'],[-1e9,'天生韭菜命','青逢：剩我這韭菜']];
 
 /* ───── 像素工具 ───── */
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;return[c,g]};
@@ -235,7 +235,7 @@ const BEAR=[bear(0),bear(1)];
 const plane=f=>spr(30,18,g=>{const G='#4f7d5a',D='#35583f',L='#7fae85';R(g,G,5,7,20,5);R(g,L,5,7,20,1);R(g,D,5,11,20,1);R(g,G,3,8,2,3);R(g,G,22,3,4,5);R(g,D,24,3,2,4);R(g,'#7fd0dd',8,4,6,3);R(g,'#d6f2f4',9,4,2,1);R(g,D,11,10,8,3);R(g,L,11,10,8,1);R(g,'#fff3dc',17,8,3,2);R(g,'#1f9a6a',18,8,1,2);f?R(g,'#fff3dc',1,4,1,11):R(g,'#fff3dc',1,8,1,3)});
 const SWAN=[plane(0),plane(1)];
 const BILL=spr(16,18,g=>{R(g,'#fff8ea',1,1,14,16);R(g,'#d9c9ae',1,15,14,2);[4,6,8].forEach(y=>R(g,'#9d8f86',3,y,10,1));R(g,'#e8413c',4,10,8,5);R(g,'#fff8ea',7,11,2,2);R(g,'#fff8ea',7,14,2,1)});
-const coins=(a,b,d)=>[5,3,1,3].map(r=>spr(12,12,g=>{E(g,a,6,6,r,5);r>1&&E(g,b,6-.5,5.5,r*.55,3);r>3&&R(g,d,5,3,2,6)})),COIN=coins('#ffcf4a','#ffeaa0','#c98a1e'),COPPER=coins('#d9783f','#f7b287','#8f4320');
+const coins=(a,b,d)=>[5,3,1,3].map(r=>spr(12,12,g=>{E(g,a,6,6,r,5);r>1&&E(g,b,6-.5,5.5,r*.55,3);r>3&&R(g,d,5,3,2,6)})),COIN=coins('#ffcf4a','#ffeaa0','#c98a1e');
 const FOOD=spr(20,18,g=>{E(g,'#d98a32',10,7,8,5.5);E(g,'#f0b050',9,6,5,3);[[5,8],[8,4],[13,6],[14,9],[10,8]].forEach(a=>R(g,'#a85c1c',...a));R(g,'#fff3dc',4,10,12,7);R(g,'#e8413c',4,12,12,2)});
 const ROCKET=spr(24,14,g=>{E(g,'#fff3dc',13,7,8,4);R(g,'#e8413c',18,5,3,4);E(g,'#7fd0dd',13,6.5,2,2);R(g,'#e8413c',4,1,5,3);R(g,'#e8413c',4,10,5,3);R(g,'#ffcf4a',1,6,4,2)});
 const HEART=['.ii.ii.','irriwri','irrrrri','.irrri.','..iri..','...i...'];
@@ -376,7 +376,7 @@ function draw(dt){const g=G,px=Math.round(clamp(W*.32,58,170)),base=Math.round(H
     if(c.k==='limit'||c.k==='crash'){const u=c.k==='limit';R(C,INK,x+3,t-31,3,31);R(C,'#fff3dc',x+4,t-30,1,30);R(C,INK,x+5,t-32,29,18);R(C,u?'#e8413c':'#1f9a6a',x+6,t-31,27,16);text(C,u?'漲停':'崩了',x+19,t-31,'#fff3dc',.5)}}
   const f=g.t*8|0;
   for(const e of g.ents){if(e.y===null)continue;const x=X(e.x),y=Y(e.y);if(x<-40||x>W+40)continue;
-    if(e.t==='coin')C.drawImage((stage().cu?COPPER:COIN)[f%4],x-6,y-12);else if(e.t==='bear'){C.drawImage(BEAR[(f>>1)%2],x-13,y-20);text(C,'外資',x,y-36,'#fff3dc',.5)}else if(e.t==='bill'){C.drawImage(BILL,x-8,y-17);text(C,'追繳',x,y-33,'#fff3dc',.5)}
+    if(e.t==='coin')C.drawImage(COIN[f%4],x-6,y-12);else if(e.t==='bear'){C.drawImage(BEAR[(f>>1)%2],x-13,y-20);text(C,'外資',x,y-36,'#fff3dc',.5)}else if(e.t==='bill'){C.drawImage(BILL,x-8,y-17);text(C,'追繳',x,y-33,'#fff3dc',.5)}
     else if(e.t==='swan'){C.drawImage(SWAN[f%2],x-15,y-16);text(C,'空軍',x+1,y-31,'#fff3dc',.5)}else if(e.t==='food')C.drawImage(FOOD,x-10,y-16+(f>>2)%2);else C.drawImage(ROCKET,x-12,y-14+(f>>2)%2)}
   // 隊友沿著同一條路線跟著跑
   others().map((w,i)=>[w,22+i*18]).reverse().forEach(([w,o])=>{const bk=trail.findLast?trail.findLast(q=>q[0]<=g.x-o):[...trail].reverse().find(q=>q[0]<=g.x-o);if(!bk)return;

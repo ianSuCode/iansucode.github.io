@@ -3,154 +3,97 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ian Su</title>
-    <link rel="stylesheet" href="index.css?v=20261227b" type="text/css" />
-    <link rel="stylesheet" href="cube.css?v=20261227b" type="text/css" >
+    <title>Ian Su 蘇百彥｜Web Developer</title>
+    <meta name="description" content="Ian Su (蘇百彥), web developer in Tainan, Taiwan with 16+ years of experience: Vue, React, Angular, .NET, Node.js, data visualization, and ROS2-to-web integration." />
+    <meta property="og:title" content="Ian Su 蘇百彥｜Web Developer" />
+    <meta property="og:description" content="16+ years of web development: frontend, backend, data visualization, and AI-assisted workflows." />
+    <meta property="og:image" content="https://iansucode.github.io/assets/avatar.jpg" />
+    <meta property="og:url" content="https://iansucode.github.io/" />
+    <meta name="theme-color" content="#c8743a" />
+    <link rel="icon" href="./assets/avatar.jpg" />
+    <link rel="stylesheet" href="./css/style.css?v=20261227c" />
+    <script type="module" src="./js/main.js?v=20261227c"></script>
   </head>
   <body>
-    <div id="app">
-      <side>
-        <div>
-          <h2>蘇百彥 (Ian Su)</h2>
-          <div id="avatar">
-            <img src="./assets/avatar.jpg" />
+    <a class="skip" href="#main">Skip to content</a>
+
+    <nav class="nav" aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#works">Works</a>
+      <a href="#demos">Live Demo</a>
+      <a href="#source">Source Code</a>
+      <a href="#education">Education</a>
+    </nav>
+
+    <div class="layout">
+      <aside class="side">
+        <section class="hero" aria-label="Profile">
+          <img class="hero__avatar" src="./assets/avatar.jpg" alt="Photo of Ian Su" width="128" height="128" />
+          <h1 class="hero__name" data-slot="name">蘇百彥 <span class="hero__en">Ian Su</span></h1>
+          <p class="hero__title" data-slot="title">Web Developer / Programmer</p>
+          <ul class="contacts" data-slot="contacts"></ul>
+        </section>
+        <section class="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title">Skills</h2>
+          <ul data-slot="skills"></ul>
+        </section>
+      </aside>
+
+      <main id="main" class="main">
+        <section class="intro" aria-label="Summary">
+          <p data-slot="summary"></p>
+        </section>
+
+        <section id="experience" class="section">
+          <h2>Experience</h2>
+          <div data-slot="experiences"></div>
+        </section>
+
+        <section id="works" class="section">
+          <h2>Works</h2>
+          <div class="cards" data-slot="works"></div>
+        </section>
+
+        <section id="demos" class="section">
+          <h2>Live Demo</h2>
+          <div class="demos" data-slot="demos"></div>
+        </section>
+
+        <section id="source" class="section">
+          <h2>Source Code</h2>
+          <div class="cards" data-slot="source"></div>
+        </section>
+
+        <section id="education" class="section">
+          <h2>Education</h2>
+          <ul class="plain" data-slot="education"></ul>
+          <h2 class="section__sub">Additions</h2>
+          <ul class="plain" data-slot="additions"></ul>
+        </section>
+
+        <div class="scene" aria-hidden="true">
+          <div class="cube">
+            <div class="cube-face cube-face-front"><b>Thank You</b></div>
+            <div class="cube-face cube-face-back"></div>
+            <div class="cube-face cube-face-left"></div>
+            <div class="cube-face cube-face-right"></div>
+            <div class="cube-face cube-face-top"></div>
+            <div class="cube-face cube-face-bottom"></div>
           </div>
-          <ul id="contacts">
-            <li>
-              <img class="icon" src="./assets/icons8-mail-50.png" />
-              <span>iansucode@gmail.com</span>
-            </li>
-            <li>
-              <img class="icon" src="./assets/icons8-web-50.png" />
-              <a href="https://iansucode.github.io">iansucode.github.io</a>
-            </li>
-            <li>
-              <img class="icon" src="./assets/icons8-location-50.png" />
-              <span>Tainan, Taiwan</span>
-            </li>
-          </ul>
         </div>
-        <div id="skill-box">
-          <h3>Skills</h3>
-          <ul id="skills"></ul>
-        </div>
-      </side>
-      <main>
-        <section id="introduction">
-          <h3><span>Web Developer</span> / <span>Programmer</span></h3>
-          <div>
-            <p>16+ years of experience in web development across diverse industries, from frontend and backend to data visualization, now building with AI-assisted workflows</p>
-          </div>
-        </section>
-        <section>
-          <h3>Experiences</h3>
-          <div id="experiences"></div>
-        </section>
-        <section>
-          <h3>Works</h3>
-          <div id="works"></div>
-        </section>
-        <section>
-          <h3>Live Demo</h3>
-          <div>
-            <ul id="live-demo"></ul>
-          </div>
-        </section>
-        <section>
-          <h3>Source Code</h3>
-          <div id="source-code">
-            <div class="card">
-              <div class="card-head">
-                <span>eShop</span>
-              </div>
-              <div class="card-body">
-                <ul>
-                  <li>
-                    <span>Backend</span>
-                    <ul>
-                      <li>
-                        <a href="https://github.com/ianSuCode/eshop.backend-nodejs"><b>Node.js</b></a>
-                        <span>: </span>
-                        <span class="source-code-features">Express 5, MongoDB, Docker Compose</span>
-                      </li>
-                      <li>
-                        <a href="https://github.com/ianSuCode/eshop.backend-netcore"><b>.NET 10</b></a>
-                        <span>: </span>
-                        <span class="source-code-features">Minimal API, Three Tier Architecture, Repository/Unit of Work, EF Core (SQLite / SQL Server)</span>
-                      </li>
-                    </ul>
-                  </li>
-                  <li>
-                    <span>Frontend</span>
-                    <ul>
-                      <li>
-                        <a href="https://github.com/ianSuCode/eshop.frontend-vue3"><b>Vue 3</b></a>
-                        <span>: </span>
-                        <span class="source-code-features">Vue Router, Pinia</span>
-                        <img src="./assets/eshop/eshop-vue.png"/>
-                      </li>
-                      <li>
-                        <a href="https://github.com/ianSuCode/eshop.frontend-react"><b>React</b></a>
-                        <span>: </span>
-                        <span class="source-code-features">React 19, React Router 7, React Context, React Reducer</span>
-                        <img src="./assets/eshop/eshop-react.png"/>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-              <div class="card-foot">
-                <p>Features: JWT Authentication, Roles and Permissions, Seed Data</p>
-              </div>
-            </div>
-            <div class="card">
-              <div class="card-head">
-                <span>Real-Time</span>
-              </div>
-              <div class="card-body">
-                <span>
-                  <a href="https://github.com/ianSuCode/RealTime">In this project</a>,
-                   clients have the capability to subscribe to specific topics,
-                   while the server possesses the ability to broadcast messages to those clients who have subscribed to particular topics.
-                </span>
-                <div>
-                  <img src="./assets/ws/ws1.gif"/>
-                  <img src="./assets/ws/ws2.gif"/>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section>
-          <h3>Education</h3>
-          <div id="educations">
-            <p>2002 ~ 2004 二技 立德管理學院(康寧大學) - 資管系</p>
-            <p>2000 ~ 2002 二專 景文技術學院 - 電子科計算機組</p>
-          </div>
-        </section>
-        <section>
-          <h3>Additions</h3>
-          <div>
-            <p>2010 ~ 2012 Working Holiday</p>
-          </div>
-        </section>
-        <section>
-          <div class="scene">
-            <div class="cube">
-              <div class="cube-face cube-face-front">
-                  <div class="cube-face-inner"><b>Thank You</b></div>
-              </div>
-              <div class="cube-face cube-face-back"></div>
-              <div class="cube-face cube-face-left"></div>
-              <div class="cube-face cube-face-right"></div>
-              <div class="cube-face cube-face-top"></div>
-              <div class="cube-face cube-face-bottom"></div>
-            </div>
-          </div>
-        </section>
-        <br />
+
+        <footer class="footer">© <span data-slot="year">2026</span> Ian Su</footer>
       </main>
     </div>
-    <script src="./index.js?v=20261227b"></script>
+
+    <dialog id="lightbox" class="lightbox" aria-label="Screenshot">
+      <figure>
+        <img alt="" />
+        <figcaption></figcaption>
+      </figure>
+      <button type="button" class="lightbox__close" data-close aria-label="Close">×</button>
+    </dialog>
+
+    <noscript><p class="noscript">This page needs JavaScript to show the resume.</p></noscript>
   </body>
 </html>

@@ -326,13 +326,15 @@ function spawn(i){const g=G,q=cand(i),j=i-4,x=j*PX+HP;if(j<20||x<g.nextOb)return
   g.nextOb=x+rand(105,190)-Math.min(35,g.day*8)}
 const against=()=>{const c=cand(Math.floor((G.x+6)/PX));return!!c&&c.sk!=='flat'&&c.sd!==G.pos}; // 現在是不是逆勢
 const ground=x=>{const c=cand(Math.floor(x/PX));if(!c)return null;let t=top(c);for(const q of[cand(Math.floor((x-4)/PX)),cand(Math.floor((x+5)/PX))])if(q)t=Math.max(t,top(q));return t};
-function tip(k,force){if(!force&&G.t-(G.tipAt??-9)<3.4)return;const a=TIPS[k].filter(x=>x!==G.tipLast);G.tip={s:pickOne(a.length?a:TIPS[k]),t:3};G.tipAt=G.t;G.tipLast=G.tip.s}
+function tip(ks,force){const g=G,seen=g.tips=g.tips||{},far=k=>g.t-(seen[k]?.at??-99); // 同類口訣 13 秒內不重複，優先講出現最少的
+  if(!force&&g.t-(g.tipAt??-9)<3.2)return;const k=ks.filter(k=>force||far(k)>13).sort((a,b)=>(seen[a]?.n||0)-(seen[b]?.n||0))[0];if(!k)return;
+  const n=seen[k]?.n||0,a=TIPS[k];g.tipO=g.tipO??(Math.random()*6|0);g.tip={s:a[(n+g.tipO)%a.length],t:3};g.tipAt=g.t;seen[k]={at:g.t,n:n+1}}
 function read(i){const c=cand(i),q=cand(i-1);if(!c||!q||c.read)return;c.read=1; // 看盤：這根是什麼型態
-  const body=Math.abs(c.c-c.o),a=q.ma-q.mb,b=c.ma-c.mb;
-  if(c.k==='crash'||c.k==='limit')return tip(c.k,1);if(a*b<0)return tip(b>0?'gold':'dead',1);
-  if(c.jg)return tip(Math.sign(c.jg)!==c.sd&&c.sk!=='flat'?'gapX':c.jg>0?'gapUp':'gapDn');
-  if(c.k)return tip(c.k);
-  if(Math.abs(c.v)>26)return tip('big');if(body<2&&c.up+c.lo>14)return tip('doji');if(c.up>17)return tip('upper');if(c.lo>17)return tip('lower')}
+  if(c.k==='crash'||c.k==='limit')return tip([c.k],1);
+  const body=Math.abs(c.c-c.o),a=q.ma-q.mb,b=c.ma-c.mb,ks=[];
+  if(c.jg)ks.push(Math.sign(c.jg)!==c.sd&&c.sk!=='flat'?'gapX':c.jg>0?'gapUp':'gapDn');
+  if(a*b<0)ks.push(b>0?'gold':'dead');if(c.k)ks.push(c.k);if(!c.jg&&Math.abs(c.v)>24)ks.push('big');
+  if(body<2&&c.up+c.lo>12)ks.push('doji');if(c.up>16)ks.push('upper');if(c.lo>16)ks.push('lower');if(ks.length)tip(ks)}
 function say(k,force,by){if(!force&&G.t-G.shownAt<2.4)return;const l=pickOne(LINES[k].filter(l=>by===undefined||l[0]===by));G.say={w:l[0],s:l[1],t:2.6};G.shownAt=G.t}
 const pop=(s,x,y,c)=>{fx.push({s,x,y,c,t:.9});if(fx.length>40)fx.shift()};
 const burst=(x,y,c,n=8)=>{for(let i=0;i<n;i++)fx.push({x,y,vx:rand(-60,60),vy:rand(20,110),c,t:.5,p:1})};
@@ -357,7 +359,7 @@ function step(dt){const g=G;g.t+=dt;g.anim+=dt*(g.rock>0?16:11);
   const ci=Math.floor(g.x/PX)-1;for(let i=Math.max(g.off,ci-3);i<=ci;i++){const c=cand(i);if(!c||c.done)continue;c.done=true;c.at=g.t;
     const a=Math.abs(c.v);if(a<2)continue;const ok=Math.sign(c.v)===g.pos,unit=UNIT*(1+.25*(g.day-1));g.total++;let v; // 小十字線不算輸贏
     if(ok||g.rock>0){g.right++;g.bad=0;g.run=(g.run||0)+1;if(g.run%5===0&&g.combo<(who>1?7:5)){g.combo++;sfx('combo')}g.maxc=Math.max(g.maxc,g.combo);v=a*unit*g.combo*(g.rock>0?2:1);c.win=1;if(i%2)sfx('tick')}
-    else{g.bad++;if(g.bad>2){g.run=0;g.combo=Math.max(1,g.combo-1);sfx('lose')}v=-a*unit*(2+.6*Math.min(4,g.bad));c.win=-1;if(g.bad===4){say('wrong');tip('wrong')}} // 夾一兩根反向不斷連勝
+    else{g.bad++;if(g.bad>2){g.run=0;g.combo=Math.max(1,g.combo-1);sfx('lose')}v=-a*unit*(2+.6*Math.min(4,g.bad));c.win=-1;if(g.bad===4){say('wrong');tip(['wrong'])}} // 夾一兩根反向不斷連勝
     g.cap+=v;if(c.jg){g.sum=g.nsum=0;pop((c.jg>0?'跳多 ':'跳空 ')+(v<0?'-':'+')+fmt(Math.abs(v)),g.x+30,top(c)+56,v<0?'#9ff0c8':'#ffdf6b');sfx(v<0?'hit':'power');if(v<0&&!calm)shake=.18}else{g.sum+=v}if(!c.jg&&++g.nsum>5){g.t>3&&pop((g.sum<0?'-':'+')+fmt(Math.abs(g.sum)),g.x+34,top(c)+52,g.sum<0?'#9ff0c8':'#ffdf6b');g.sum=0;g.nsum=0}
     if(g.cap<=0){g.cap=0;finish(true);return}}
   // 預告走勢

@@ -11,6 +11,7 @@ describe('festival helpers', () => {
   it('decodes entities and carriage returns', () => {
     expect(cleanText('A\\u0026mdash;B'.replace('\\u0026', '&'))).toBe('A—B');
     expect(cleanText('x\r\ny')).toBe('x\ny');
+    expect(cleanText('a <!--hidden--> b<br>c <b>d</b>')).toBe('a  b\nc d');
   });
 
   it('treats 台 and 臺 as the same', () => {
@@ -39,6 +40,8 @@ describe('festival helpers', () => {
     const base = { query: '', county: '', tag: '', when: 'current' as const, favoritesOnly: false };
     expect(applyFilters(list, base, new Set(), today).map((f) => f.id)).toEqual([3, 1]);
     expect(applyFilters(list, { ...base, query: '臺南' }, new Set(), today).map((f) => f.id)).toEqual([1]);
+    expect(applyFilters(list, { ...base, query: '台南 燈' }, new Set(), today).map((f) => f.id)).toEqual([1]);
+    expect(applyFilters(list, { ...base, query: '台南 跨年' }, new Set(), today).map((f) => f.id)).toEqual([]);
     expect(applyFilters(list, { ...base, county: '臺北市', when: 'all' }, new Set(), today).map((f) => f.id)).toEqual([2, 3]);
     expect(applyFilters(list, { ...base, tag: '藝術文化' }, new Set(), today).map((f) => f.id)).toEqual([1]);
     expect(applyFilters(list, { ...base, favoritesOnly: true }, new Set([3]), today).map((f) => f.id)).toEqual([3]);

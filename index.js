@@ -92,9 +92,14 @@ const works = [
 
 const liveDemos = [
   { 
-    name: 'Fastival List', 
+    name: 'Festival List', 
     description: 'React 18 CDN, Babel CDN, Tailwind CDN, Open Data, Using localStorage to record favorite activities', 
     link: './festival.html'
+  },
+  {
+    name: 'Weekly Schedule',
+    description: 'React 19, TypeScript, Tailwind CSS, drag-and-drop weekly planner, saved in localStorage',
+    link: './weekly-schedule/'
   }
 ]
 

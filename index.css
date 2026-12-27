@@ -128,18 +128,18 @@ section > div {
   margin: 0;
 }
 
-#soruce-code ul {
+#source-code ul {
   margin: 0 1rem;
 }
 
-#soruce-code ul ul {
+#source-code ul ul {
   margin: 0.2rem 2rem;
 }
 
-#soruce-code .soruce-code-features {
+#source-code .source-code-features {
   color: var(--sand-tan-shadow-color);
 }
-#soruce-code img {
+#source-code img {
   width: 90%;
 }
 

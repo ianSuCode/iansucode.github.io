@@ -165,6 +165,11 @@ section > div {
   border-radius: 6px;
 }
 
+.card .card-body img.work-photo-small {
+  width: auto;
+  max-width: calc(100% - 12px);
+}
+
 .card .card-foot {
   padding: 2px 6px;
 }

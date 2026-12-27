@@ -9,6 +9,8 @@ const skills = [
   { name: 'C#', value: 90 },
   { name: '.Net Framework/.Net Core', value: 80 },
   { name: 'Entity Framework/Linq', value: 80 },
+  { name: 'TypeScript', value: 80 },
+  { name: 'Tailwind CSS', value: 80 },
   { name: 'Python', value: 70 },
   { name: 'Next.js', value: 50 },
   { name: 'Git', value: 90 },
@@ -16,12 +18,14 @@ const skills = [
   { name: 'MongoDB', value: 60 },
   { name: 'TDD', value: 80 },
   { name: 'Docker', value: 50 },
+  { name: 'AI-assisted development (Claude Code)', value: 85 },
 ];
 
 const experiences = [
   { company: '盟立集團 Mirle', 
     period: '2017 ~ Present',
     contents: [
+      { name: 'IMM: JSON-driven form & UI generator', skills: 'JSON config/MongoDB', anchor: 'imm'},
       { name: 'Big data visualization', skills: 'Next.js 15/Chart.js/MongoDB'},
       { name: 'EDM(Equipment data monitor) web - Frontend', skills: 'Vue3/Chart.js', anchor: 'edm'},
       { name: 'Adding tests for a colleague\'s project', skills: 'Python'},
@@ -58,6 +62,16 @@ const experiences = [
 ];
 
 const works = [
+  {
+    id: 'imm',
+    name: 'IMM: JSON-driven form & UI generator',
+    photos: ['imm/imm-layout-spec.png', { src: 'imm/imm-config-guide.png' }, { src: 'imm/imm-function-list.png', small: true }],
+    descriptions: [
+      'Write a JSON layout spec and the matching HTML form is generated and previewed live, so new data functions (such as a MongoDB data query) need no hand-written page.',
+      'Supports text, number, date-time, dropdown and checkbox fields, column widths, repeatable sections, and dropdowns that load options from an API or depend on another field\'s value.',
+      'Function list with drag-and-drop ordering, edit/delete, chart drawing and test runs, plus a built-in Playground and a configuration guide.'
+    ]
+  },
   {
     id: 'edm',
     name: 'EDM(Equipment data monitor) web - Frontend',
@@ -145,7 +159,10 @@ const generateWorkBlocks = works => {
     <div class="card" id="work-${it.id}">
       <div class="card-head"><span>${it.name}</span></div>
       <div class="card-body">
-        ${it.photos.map(p => `<img class="work-photo" src="./assets/${p}" />`).join('')}
+        ${it.photos.map(p => {
+          const photo = typeof p === 'string' ? { src: p } : p;
+          return `<img class="work-photo${photo.small ? ' work-photo-small' : ''}" src="./assets/${photo.src}" alt="${it.name}" />`;
+        }).join('')}
       </div>
       <div class="card-foot">
         ${it.descriptions.map(d => `<p>${d}</p>`).join('')}

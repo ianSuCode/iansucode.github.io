@@ -97,9 +97,9 @@ const liveDemos = [
     link: './festival.html'
   },
   {
-    name: 'Weekly Schedule',
-    description: 'React 19, TypeScript, Tailwind CSS, drag-and-drop weekly planner, saved in localStorage',
-    link: './weekly-schedule/'
+    name: 'Weekblocks',
+    description: 'React 19, TypeScript, Tailwind CSS: plan your week by placing reusable activities on a drag-and-drop grid, saved in localStorage',
+    link: './weekblocks/'
   }
 ]
 

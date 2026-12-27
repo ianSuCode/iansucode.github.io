@@ -20,7 +20,7 @@ const skills = [
   { name: 'Docker', value: 50 },
   { name: 'ROS2', value: 40 },
   { name: 'Ubuntu/Linux', value: 50 },
-  { name: 'AI-assisted development (GitHub Copilot at work; Claude Code, ChatGPT Codex for personal projects)', value: 85 },
+  { name: 'AI-assisted development', value: 85, note: 'GitHub Copilot at work; Claude Code, ChatGPT Codex for personal projects' },
 ];
 
 const experiences = [
@@ -130,6 +130,7 @@ const generateSkillList = skills => {
       <div class="bar">
         <div class="bar-value" style="width: ${it.value}%"></div>
       </div>
+      ${it.note ? `<small class="skill-note">${it.note}</small>` : ''}
     </li>`).join('');
 }
 

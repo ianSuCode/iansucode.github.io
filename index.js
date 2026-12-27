@@ -112,9 +112,9 @@ const works = [
 
 const liveDemos = [
   { 
-    name: 'Festival List', 
-    description: 'React 18 CDN, Babel CDN, Tailwind CDN, Open Data, Using localStorage to record favorite activities', 
-    link: './festival.html'
+    name: 'Festival List',
+    description: 'React 19, TypeScript, Tailwind CSS, Vite: find Taiwan festivals from open data with search, county, type and date filters, and favorites saved in localStorage (rebuilt in 2026 with AI-assisted development)',
+    link: './festival/'
   },
   {
     name: 'Weekblocks',

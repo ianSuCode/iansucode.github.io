@@ -70,6 +70,9 @@ const ENTITIES: Record<string, string> = {
 export function cleanText(value?: string): string {
   if (!value) return '';
   return value
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/?[a-z][^>]*>/gi, '')
     .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, code: string) => {
       if (code[0] === '#') {
         const n = code[1].toLowerCase() === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
@@ -166,9 +169,10 @@ export interface Filters {
 }
 
 export function applyFilters(list: Festival[], filters: Filters, favorites: Set<number>, today: Date): Festival[] {
-  const q = normalize(filters.query);
+  // Every word must match, so "台南 燈" finds lantern festivals in Tainan.
+  const terms = filters.query.split(/\s+/).map(normalize).filter(Boolean);
   return list
-    .filter((f) => !q || f.searchText.includes(q))
+    .filter((f) => terms.every((t) => f.searchText.includes(t)))
     .filter((f) => !filters.county || f.county === filters.county)
     .filter((f) => !filters.tag || f.tags.includes(filters.tag) || f.level === filters.tag)
     .filter((f) => filters.when === 'all' || statusOf(f, today) !== 'ended')

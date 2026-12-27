@@ -25,7 +25,7 @@ const experiences = [
   { company: '盟立集團 Mirle', 
     period: '2017 ~ Present',
     contents: [
-      { name: 'IMM: JSON-driven form & UI generator', skills: 'JSON config/MongoDB', anchor: 'imm'},
+      { name: 'IMM: JSON-driven form & UI generator', skills: 'Vue/JSON config/MongoDB', anchor: 'imm'},
       { name: 'Big data visualization', skills: 'Next.js 15/Chart.js/MongoDB'},
       { name: 'EDM(Equipment data monitor) web - Frontend', skills: 'Vue3/Chart.js', anchor: 'edm'},
       { name: 'Adding tests for a colleague\'s project', skills: 'Python'},
@@ -69,7 +69,8 @@ const works = [
     descriptions: [
       'Write a JSON layout spec and the matching HTML form is generated and previewed live, so new data functions (such as a MongoDB data query) need no hand-written page.',
       'Supports text, number, date-time, dropdown and checkbox fields, column widths, repeatable sections, and dropdowns that load options from an API or depend on another field\'s value.',
-      'Function list with drag-and-drop ordering, edit/delete, chart drawing and test runs, plus a built-in Playground and a configuration guide.'
+      'Function list with drag-and-drop ordering, edit/delete, chart drawing and test runs, plus a built-in Playground and a configuration guide.',
+      'Frontend: Vue'
     ]
   },
   {

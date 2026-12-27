@@ -11,8 +11,8 @@
     <meta property="og:url" content="https://iansucode.github.io/" />
     <meta name="theme-color" content="#c8743a" />
     <link rel="icon" href="./assets/avatar.jpg" />
-    <link rel="stylesheet" href="./css/style.css?v=20261227d" />
-    <script type="module" src="./js/main.js?v=20261227d"></script>
+    <link rel="stylesheet" href="./css/style.css?v=20261227e" />
+    <script type="module" src="./js/main.js?v=20261227e"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -71,16 +71,40 @@
           <ul class="plain" data-slot="additions"></ul>
         </section>
 
-        <div class="scene" aria-hidden="true">
-          <div class="cube">
-            <div class="cube-face cube-face-front"><b>Thank You</b></div>
-            <div class="cube-face cube-face-back"></div>
-            <div class="cube-face cube-face-left"></div>
-            <div class="cube-face cube-face-right"></div>
-            <div class="cube-face cube-face-top"></div>
-            <div class="cube-face cube-face-bottom"></div>
+        <section class="cube-demo" aria-labelledby="cube-title">
+          <h2 id="cube-title" class="cube-demo__title">CSS playground</h2>
+          <!-- Pure CSS: the radio buttons below drive the cube through :has(), no JavaScript. -->
+          <input type="radio" name="cube" id="cube-spin" class="sr-only" checked />
+          <input type="radio" name="cube" id="cube-front" class="sr-only" />
+          <input type="radio" name="cube" id="cube-right" class="sr-only" />
+          <input type="radio" name="cube" id="cube-back" class="sr-only" />
+          <input type="radio" name="cube" id="cube-left" class="sr-only" />
+          <input type="radio" name="cube" id="cube-top" class="sr-only" />
+          <input type="radio" name="cube" id="cube-bottom" class="sr-only" />
+
+          <div class="cube-stage" aria-hidden="true">
+            <div class="cube3d">
+              <div class="face face--front"><b>Thank<br />You</b></div>
+              <div class="face face--right"><b>Vue</b></div>
+              <div class="face face--back"><b>React</b></div>
+              <div class="face face--left"><b>.NET</b></div>
+              <div class="face face--top"><b>ROS2</b></div>
+              <div class="face face--bottom"><b>AI</b></div>
+            </div>
+            <div class="cube-floor"></div>
           </div>
-        </div>
+
+          <div class="cube-controls" role="group" aria-label="Turn the cube">
+            <label for="cube-spin">⟳ Spin</label>
+            <label for="cube-front">Thank You</label>
+            <label for="cube-right">Vue</label>
+            <label for="cube-back">React</label>
+            <label for="cube-left">.NET</label>
+            <label for="cube-top">ROS2</label>
+            <label for="cube-bottom">AI</label>
+          </div>
+          <p class="cube-demo__note">Pure CSS: 3D transforms, <code>@property</code> animated angles, <code>:has()</code> state, conic-gradient edges. Hover the cube to pull it apart.</p>
+        </section>
 
         <footer class="footer">© <span data-slot="year">2026</span> Ian Su</footer>
       </main>

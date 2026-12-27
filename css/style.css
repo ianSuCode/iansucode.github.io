@@ -46,7 +46,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   display: flex; gap: 4px; justify-content: center; overflow-x: auto;
   padding: 8px 12px; background: color-mix(in srgb, var(--bg) 85%, transparent);
   backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
 }
+.nav::-webkit-scrollbar { display: none; }
 .nav a { flex: none; padding: 6px 12px; border-radius: 999px; color: var(--ink-soft); text-decoration: none; font-size: 0.9rem; }
 .nav a:hover { color: var(--ink); background: var(--sand-soft); }
 .nav a[aria-current] { color: var(--ink); background: var(--sand-soft); font-weight: 600; }

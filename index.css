@@ -49,6 +49,13 @@ body {
   margin-left: 6px;
 }
 
+#app side #skill-box > #skills li .skill-note {
+  display: block;
+  margin: 2px 0 0 6px;
+  color: var(--sand-tan-shadow-color);
+  font-size: 0.8rem;
+}
+
 #app side #skill-box > #skills li .bar {
   margin-top: -20px;
 }

@@ -55,7 +55,7 @@ h1{font-size:clamp(38px,12vw,60px);line-height:1.05;font-weight:400;color:var(--
       <div class="pick" role="radiogroup" aria-label="選擇角色">
         <button class="card" role="radio" id="p0" aria-checked="true"><canvas width="48" height="48"></canvas>阿泰</button>
         <button class="card" role="radio" id="p1" aria-checked="false"><canvas width="48" height="48"></canvas>青逢</button>
-        <button class="card" role="radio" id="p2" aria-checked="false"><canvas width="48" height="48"></canvas>百彥</button>
+        <button class="card" role="radio" id="p2" aria-checked="false"><canvas width="48" height="48"></canvas>ian</button>
       </div>
       <p id="perk" aria-live="polite"></p>
       <ul class="how"><li><b class="r">▲ 紅K</b> 切到做多，<b class="g">▼ 綠K</b> 切到做空</li></ul>
@@ -88,8 +88,8 @@ h1{font-size:clamp(38px,12vw,60px);line-height:1.05;font-weight:400;color:var(--
 const $=i=>document.getElementById(i), INK='#2a1a2c', FONT='"Cubic 11","PingFang TC","Noto Sans TC",monospace';
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* ───── 對白：0 阿泰、1 青逢、2 百彥。句子都出自群組聊天 ───── */
-const NAMES=['阿泰','青逢','百彥'];
+/* ───── 對白：0 阿泰、1 青逢、2 ian。句子都出自群組聊天 ───── */
+const NAMES=['阿泰','青逢','ian'];
 const PERKS=['巴菲泰・消息面大師：提前看到下一波往哪走、還剩幾根K','天生韭菜命，割了又長：比別人多一顆心','AI 選股：連勝加倍可以疊到 ×7（別人只到 ×5）'];
 const LINES={
   start:[[0,'看漲說漲，看跌說跌'],[1,'開獎'],[2,'go go go']],
@@ -107,11 +107,11 @@ const LINES={
 };
 /* 關卡：bias(進度) 越大越容易是紅K */
 const STAGES=[
-  {n:'力積電',q:'百彥：我陪他最久 一直不讓我解套',bias:()=>.5,flat:.3,end:1},
+  {n:'力積電',q:'ian：我陪他最久 一直不讓我解套',bias:()=>.5,flat:.3,end:1},
   {n:'第一銅',q:'青逢：最近都開盤漲尾盤跌',bias:p=>p<.5?.72:.3,flat:.15,end:-1,cu:1},
   {n:'台GG',q:'阿泰：一直抱著就對了',bias:()=>.62,flat:.15,end:1},
   {n:'大盤',q:'青逢：只有空軍一直來',bias:()=>.4,flat:.2,end:1,air:1}];
-const RANKS=[[600,'檔檔爆賺','百彥：阿泰封神'],[250,'巴菲泰等級','百彥：阿泰是股神 要聽'],[80,'吃到一隻漲停','青逢：真爽'],[15,'小賺出場','阿泰：又小賺 OR 套牢'],[-12,'白忙一天的第一銅','百彥：續抱'],[-50,'順勢而為假突破','沒錯，就是群組以前的名字'],[-1e9,'天生韭菜命','青逢：剩我這韭菜']];
+const RANKS=[[600,'檔檔爆賺','ian：阿泰封神'],[250,'巴菲泰等級','ian：阿泰是股神 要聽'],[80,'吃到一隻漲停','青逢：真爽'],[15,'小賺出場','阿泰：又小賺 OR 套牢'],[-12,'白忙一天的第一銅','ian：續抱'],[-50,'順勢而為假突破','沒錯，就是群組以前的名字'],[-1e9,'天生韭菜命','青逢：剩我這韭菜']];
 
 /* ───── 像素工具 ───── */
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;return[c,g]};
@@ -173,7 +173,7 @@ function hero(w,f){ // f: 0-3 跑、4 跳、5 受傷
   else{R(g,F.lite,sw[0]-3,ay,4,5);R(g,P.s,sw[0]-1+(f===0?1:0),ay+4,3,4);if(!w){R(g,'#2b2024',sw[0]-1+(f===0?1:0),ay+6,3,1);R(g,'#ffcf4a',sw[0]+(f===0?1:0),ay+6)}}
   outline(c,g);return c}
 const BOX={b:'#1f4f9e',B:'#163a78',l:'#3a72c9',y:'#f7b51c',Y:'#d18f0c'}, WC={w:'#fbf7f2',s:'#ddd3d8',d:'#b9abb5',p:'#f0a3ad'};
-function catHero(f){ // 百彥：穿著藍黃紙箱跑的白貓
+function catHero(f){ // ian：穿著藍黃紙箱跑的白貓
   const[c,g]=mk(26,34),{w,s,d,p}=WC,bob=(f===1||f===3)?-1:0,y=2+bob,by=18+bob;
   [[1,20],[0,18],[0,16],[1,14]].forEach(([x,q])=>R(g,s,x+1,q+bob+(f===4?4:0),3,3)); // 尾巴
   const L=[[[5,29],[14,30]],[[8,30],[13,28]],[[13,30],[5,28]],[[12,30],[8,28]],[[4,28],[16,27]],[[5,29],[15,29]]][f];
@@ -404,7 +404,7 @@ function flip(){if(mode!=='play')return;G.pos*=-1;posUI();sfx('flip')}
 function pause(){if(mode==='play'){mode='pause';show()}}
 const setImg=(c,p)=>{const g=c.getContext('2d');g.clearRect(0,0,48,48);g.drawImage(p,0,0)};
 function finish(bust){G.over=true;mode='over';const pc=(G.cap/G.base-1)*100;best=Math.max(best,Math.round(G.cap));store.set({best});
-  const r=bust?['','被洗出場',pc>0?'阿泰：幫QQ 我是大韭菜':'百彥：沒停損真的虧超大']:RANKS.find(q=>pc>=q[0]).slice();
+  const r=bust?['','被洗出場',pc>0?'阿泰：幫QQ 我是大韭菜':'ian：沒停損真的虧超大']:RANKS.find(q=>pc>=q[0]).slice();
   $('rank').textContent=r[1];$('rline').textContent=r[2];$('next').textContent='隔天續抱：'+STAGES[Math.min(G.day+1,STAGES.length)-1].n;$('pct').textContent=(pc>=0?'+':'')+pc.toFixed(1)+'%';$('pct').style.color=pc>=0?'#c92a2c':'#157a53';
   $('d1').textContent='$'+fmt(G.cap);$('d2').textContent='×'+G.maxc;$('d3').textContent=G.total?Math.round(G.right/G.total*100)+'%':'—';$('d4').textContent='$'+fmt(best);
   $('next').hidden=bust;setImg($('rcv'),portrait(who,bust||pc<-10?2:pc>15?1:0));sfx(bust?'bust':'end');show()}
